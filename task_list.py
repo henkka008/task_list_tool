@@ -2,7 +2,19 @@ import sys
 import json
 
 def add_task():
-    pass
+    task_data = sys.argv[2]
+    with open("tasks.json", "r") as f:
+        tasks = json.load(f)
+    task_id = str(len(tasks) + 1)
+    tasks[task_id] = {
+        "description" : task_data,
+        "status" : "todo",
+        "createdAt" : "now",
+        "updatedAt" : "now"
+    }
+    with open("tasks.json", "w") as f:
+        json.dump(tasks, f, indent=2)
+
 
 def delete_task():
     pass
@@ -11,7 +23,10 @@ def update_task():
     pass
 
 def list_tasks():
-    pass
+        with open("tasks.json", "r") as f:
+            data = json.load(f)
+            print("-----Tasks-----")
+            print(json.dumps(data, indent=2))
 
 def check_db():
     try:
@@ -21,12 +36,21 @@ def check_db():
     except FileExistsError:
         pass
 
+def mark_in_progress():
+    pass
+
+def mark_done():
+    pass
+
 
 def main():
 
+    # Check if tasks.json exists. if not create it. needs to be in the same directory as task_list.py
+    check_db()
+
     help_menu = (""
                  "\n-----Help Menu-----\n"
-                 "Usage: python3 task_list.py add <enter task info here>\n"
+                 "Usage: python3 task_list.py add 'This is a test'\n"
                  "Usage: python3 task_list.py list\n"
                  "Usage: python3 task_list.py list todo\n"
                  "Usage: python3 task_list.py list in-progress\n"
@@ -36,8 +60,16 @@ def main():
                  "Usage: python3 task_list.py mark-in-progress <id>\n"
                  "Usage: python3 task_list.py mark-done <id>\n")
 
-    #Check if tasks.json exists. if not create it. needs to be in the same directory as task_list.py
-    check_db()
+    arguments = sys.argv
+
+    #list
+    if len(sys.argv) > 1 and sys.argv[1] == "list":
+        list_tasks()
+    elif len(sys.argv) > 1 and sys.argv[1] == "add":
+        add_task()
+    else:
+        print(help_menu)
+
 
 
 if __name__ == "__main__":
