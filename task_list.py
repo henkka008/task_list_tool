@@ -51,6 +51,37 @@ def list_tasks():
             print("-----Tasks-----")
             print(json.dumps(data, indent=2))
 
+def list_todo_tasks():
+    with open("tasks.json", "r") as f:
+        data = json.load(f)
+        todo_tasks = {}
+        for k,v in data.items():
+            if v['status'] == "todo":
+                todo_tasks[k] = v
+        print("-----Tasks-----")
+        print(json.dumps(todo_tasks, indent=2))
+
+def list_in_progress_tasks():
+    with open("tasks.json", "r") as f:
+        data = json.load(f)
+        in_progress_tasks = {}
+        for k,v in data.items():
+            if v['status'] == "in progress":
+                in_progress_tasks[k] = v
+        print("-----Tasks-----")
+        print(json.dumps(in_progress_tasks, indent=2))
+
+
+def list_done_tasks():
+    with open("tasks.json", "r") as f:
+        data = json.load(f)
+        done_tasks = {}
+        for k,v in data.items():
+            if v['status'] == "done":
+                done_tasks[k] = v
+        print("-----Tasks-----")
+        print(json.dumps(done_tasks, indent=2))
+
 def check_db():
     try:
         with open("tasks.json", "x") as f:
@@ -97,31 +128,37 @@ def main():
 
     help_menu = (""
                  "\n-----Help Menu-----\n"
-                 "Usage: python3 task_list.py add 'This is a test'\n"
+                 "Usage: python3 task_list.py add '<enter task info here>'\n"
                  "Usage: python3 task_list.py list\n"
                  "Usage: python3 task_list.py list todo\n"
                  "Usage: python3 task_list.py list in-progress\n"
                  "Usage: python3 task_list.py list done\n"
                  "Usage: python3 task_list.py delete <id>\n"
-                 "Usage: python3 task_list.py update <id> <enter task info here>\n"
+                 "Usage: python3 task_list.py update <id> '<enter task info here>'\n"
                  "Usage: python3 task_list.py mark-in-progress <id>\n"
                  "Usage: python3 task_list.py mark-done <id>\n")
 
     arguments = sys.argv
 
     #list
-    if len(sys.argv) > 1 and sys.argv[1] == "list":
+    if len(sys.argv) == 2 and sys.argv[1] == "list":
         list_tasks()
-    elif len(sys.argv) > 1 and sys.argv[1] == "add":
+    elif len(sys.argv) == 3 and sys.argv[1] == "add":
         add_task()
-    elif len(sys.argv) > 1 and sys.argv[1] == "delete":
+    elif len(sys.argv) == 3 and sys.argv[1] == "delete":
         delete_task()
-    elif len(sys.argv) > 1 and sys.argv[1] == "update":
+    elif len(sys.argv) == 4 and sys.argv[1] == "update":
         update_task()
-    elif len(sys.argv) > 1 and sys.argv[1] == "mark-in-progress":
+    elif len(sys.argv)  == 3 and sys.argv[1] == "mark-in-progress":
         mark_in_progress()
-    elif len(sys.argv) > 1 and sys.argv[1] == "mark-done":
+    elif len(sys.argv) == 3 and sys.argv[1] == "mark-done":
         mark_done()
+    elif len(sys.argv) == 3 and sys.argv[1] == "list" and sys.argv[2] == "todo":
+        list_todo_tasks()
+    elif len(sys.argv) == 3 and sys.argv[1] == "list" and sys.argv[2] == "in-progress":
+        list_in_progress_tasks()
+    elif len(sys.argv) == 3 and sys.argv[1] == "list" and sys.argv[2] == "done":
+        list_done_tasks()
     else:
         print(help_menu)
 
