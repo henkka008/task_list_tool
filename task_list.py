@@ -1,5 +1,6 @@
 import sys
 import json
+import datetime
 
 def add_task():
     task_data = sys.argv[2]
@@ -12,8 +13,8 @@ def add_task():
     tasks[task_id] = {
         "description" : task_data,
         "status" : "todo",
-        "createdAt" : "now",
-        "updatedAt" : "now"
+        "createdAt" : datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "updatedAt" : datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     }
     with open("tasks.json", "w") as f:
         json.dump(tasks, f, indent=2)
@@ -30,7 +31,7 @@ def delete_task():
             json.dump(tasks, f, indent=2)
         print(f"Deleted task: {delete_id}")
     except KeyError:
-        print("Tasks does not exists. Please enter a valid task ID.")
+        print("Task does not exists. Please enter a valid task ID.")
 
 def update_task():
     try:
@@ -39,11 +40,12 @@ def update_task():
         with open("tasks.json", "r") as f:
             tasks = json.load(f)
         tasks[update_id]['description'] = new_description
+        tasks[update_id]['updatedAt'] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         with open("tasks.json", "w") as f:
             json.dump(tasks, f, indent=2)
         print(f"Updated task: {update_id}")
     except KeyError:
-        print("Tasks does not exists. Please enter a valid task ID.")
+        print("Task does not exists. Please enter a valid task ID.")
 
 def list_tasks():
         with open("tasks.json", "r") as f:
@@ -99,11 +101,12 @@ def mark_in_progress():
             print("This task is already in progress.")
         else:
             tasks[mark_id]['status'] = "in progress"
+            tasks[mark_id]['updatedAt'] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             with open("tasks.json", "w") as f:
                 json.dump(tasks, f, indent=2)
             print("Marked task in progress.")
     except KeyError:
-        print("Tasks does not exists. Please enter a valid task ID.")
+        print("Task does not exists. Please enter a valid task ID.")
 
 def mark_done():
     try:
@@ -114,11 +117,12 @@ def mark_done():
             print("This task is already done.")
         else:
             tasks[mark_id]['status'] = "done"
+            tasks[mark_id]['updatedAt'] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             with open("tasks.json", "w") as f:
                 json.dump(tasks, f, indent=2)
             print("Marked task done.")
     except KeyError:
-        print("Tasks does not exists. Please enter a valid task ID.")
+        print("Task does not exists. Please enter a valid task ID.")
 
 
 def main():
