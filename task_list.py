@@ -5,7 +5,10 @@ def add_task():
     task_data = sys.argv[2]
     with open("tasks.json", "r") as f:
         tasks = json.load(f)
-    task_id = str(len(tasks) + 1)
+    if tasks:
+        task_id = max(int(k) for k in tasks.keys()) + 1
+    else:
+        task_id = 1
     tasks[task_id] = {
         "description" : task_data,
         "status" : "todo",
@@ -14,7 +17,6 @@ def add_task():
     }
     with open("tasks.json", "w") as f:
         json.dump(tasks, f, indent=2)
-
     print(f"Task created.")
 
 
