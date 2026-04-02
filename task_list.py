@@ -142,9 +142,8 @@ def main():
                  "Usage: python3 task_list.py mark-in-progress <id>\n"
                  "Usage: python3 task_list.py mark-done <id>\n")
 
-    arguments = sys.argv
 
-    #list
+    #commands
     if len(sys.argv) == 2 and sys.argv[1] == "list":
         list_tasks()
     elif len(sys.argv) == 3 and sys.argv[1] == "add":
