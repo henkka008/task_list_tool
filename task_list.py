@@ -33,7 +33,17 @@ def delete_task():
         print("Tasks does not exists. Please enter a valid task ID.")
 
 def update_task():
-    pass
+    try:
+        update_id = sys.argv[2]
+        new_description = sys.argv[3]
+        with open("tasks.json", "r") as f:
+            tasks = json.load(f)
+        tasks[update_id]['description'] = new_description
+        with open("tasks.json", "w") as f:
+            json.dump(tasks, f, indent=2)
+        print(f"Updated task: {update_id}")
+    except KeyError:
+        print("Tasks does not exists. Please enter a valid task ID.")
 
 def list_tasks():
         with open("tasks.json", "r") as f:
@@ -82,6 +92,8 @@ def main():
         add_task()
     elif len(sys.argv) > 1 and sys.argv[1] == "delete":
         delete_task()
+    elif len(sys.argv) > 1 and sys.argv[1] == "update":
+        update_task()
     else:
         print(help_menu)
 
