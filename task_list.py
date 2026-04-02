@@ -15,9 +15,20 @@ def add_task():
     with open("tasks.json", "w") as f:
         json.dump(tasks, f, indent=2)
 
+    print(f"Task created.")
+
 
 def delete_task():
-    pass
+    try:
+        delete_id = sys.argv[2]
+        with open("tasks.json", "r") as f:
+            tasks = json.load(f)
+        tasks.pop(delete_id)
+        with open("tasks.json", "w") as f:
+            json.dump(tasks, f, indent=2)
+        print(f"Deleted task: {delete_id}")
+    except KeyError:
+        print("Tasks does not exists. Please enter a valid task ID.")
 
 def update_task():
     pass
@@ -67,6 +78,8 @@ def main():
         list_tasks()
     elif len(sys.argv) > 1 and sys.argv[1] == "add":
         add_task()
+    elif len(sys.argv) > 1 and sys.argv[1] == "delete":
+        delete_task()
     else:
         print(help_menu)
 
