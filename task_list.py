@@ -60,10 +60,34 @@ def check_db():
         pass
 
 def mark_in_progress():
-    pass
+    try:
+        mark_id = sys.argv[2]
+        with open("tasks.json", "r") as f:
+            tasks = json.load(f)
+        if tasks[mark_id]['status'] == "in progress":
+            print("This task is already in progress.")
+        else:
+            tasks[mark_id]['status'] = "in progress"
+            with open("tasks.json", "w") as f:
+                json.dump(tasks, f, indent=2)
+            print("Marked task in progress.")
+    except KeyError:
+        print("Tasks does not exists. Please enter a valid task ID.")
 
 def mark_done():
-    pass
+    try:
+        mark_id = sys.argv[2]
+        with open("tasks.json", "r") as f:
+            tasks = json.load(f)
+        if tasks[mark_id]['status'] == "done":
+            print("This task is already done.")
+        else:
+            tasks[mark_id]['status'] = "done"
+            with open("tasks.json", "w") as f:
+                json.dump(tasks, f, indent=2)
+            print("Marked task done.")
+    except KeyError:
+        print("Tasks does not exists. Please enter a valid task ID.")
 
 
 def main():
@@ -94,6 +118,10 @@ def main():
         delete_task()
     elif len(sys.argv) > 1 and sys.argv[1] == "update":
         update_task()
+    elif len(sys.argv) > 1 and sys.argv[1] == "mark-in-progress":
+        mark_in_progress()
+    elif len(sys.argv) > 1 and sys.argv[1] == "mark-done":
+        mark_done()
     else:
         print(help_menu)
 
